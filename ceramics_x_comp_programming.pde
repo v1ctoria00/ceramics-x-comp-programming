@@ -1,15 +1,34 @@
 //ceramics x comp programming
 
+//
+int Y_AXIS = 1;
+color c1, c2;
+
 //colour setup
-color background = #
+//color background = #
+color MilkyAqua = #037F8C;
+color DeadSea = #79DCF2;
+color MidasGold = #F2B705;
+color EldenRing = #F28705;
+color MomoPeach = #F27979;
+color TropicalMango = #EAA93F;
+color BananaYellow = #EFCC60;
+color PinkGuava = #EC7762;
+color KiwiGreen = #BBBD63;
+color Cherimoya = #EFDDAC;
+color BlushRose = #DC4F7C;
+color TomatoJam = #C42B34;
+color VanillaCustard = #FCE9AB;
+color PrincetonOrange = #FC8A2D;
+color Olive = #9E9820;
 
 
-
-
-
-//background (size)
-size(1000, 600);
-background(128, 200, 227);
+//
+void setup() {
+  size(1000, 600);
+  
+c1 = color(MilkyAqua);
+c2 = color(DeadSea);
 
 //background (beach water)
 strokeWeight(0);
@@ -30,7 +49,31 @@ rect(0, 560, 1000, 50);
 rect(0, 560, 500, 50);
 rect(200, 510, 400, 50);
 
+noLoop();
+}
 
+//background (size)
+//background(128, 200, 227);
+void draw() {
+  waterpoolthings();
+  setGradient(0, 0, 1000, 600, c1, c2, Y_AXIS);
+
+}
+
+void setGradient(int x, int y, float w, float h, color c1, color c2, int axis ) {
+  noFill();
+
+  if (axis == Y_AXIS) {  // Top to bottom gradient
+    for (int i = y; i <= y+h; i++) {
+      float inter = map(i, y, y+h, 0, 1);
+      color c = lerpColor(c1, c2, inter);
+      stroke(c);
+      line(x, i, x+w, i);
+    }
+  } 
+}
+ 
+void waterpoolthings() {
 //background (water more)
 strokeWeight(0);
 fill(255);
@@ -57,3 +100,4 @@ ellipse(100, 473, 250, 7);
 ellipse(0, 470, 200, 5);
 ellipse(0, 487, 250, 7);
 ellipse(100, 800, 200, 5);
+}
